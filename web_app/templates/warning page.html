@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Suspicious Login Detected</title>
+</head>
+<body>
+
+<div class="alert-box">
+    <h2>⚠ Suspicious Login Detected</h2>
+
+    <p><strong>User:</strong> {{ user }}</p>
+    <p><strong>Login Time:</strong> {{ login_time }}</p>
+
+    <p>This login occurred outside normal working hours.</p>
+    <p>Please verify your identity or contact the administrator.</p>
+
+    <a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
