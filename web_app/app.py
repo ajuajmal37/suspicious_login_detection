@@ -14,6 +14,17 @@ user_cred = {
 }
 session = {}
 
+def is_suspicious_login(current_time, is_login_succeeded):
+    hours = current_time.hour
+    minutes = current_time.minute
+    seconds = current_time.second
+    df = pd.DataFrame({
+        'Login_Success': [is_login_succeeded],
+        'hour': [hours],
+        'minute': [minutes],
+        'second': [seconds]
+    })
+    return ml_object.predict(df)[0] == 1
 
 def load_ml_object(object_file):
     try:
@@ -51,20 +62,11 @@ def is_login():
     password = request.form["password"]
     is_login_succeeded = user_cred[username]["password"] == password
     curr_datetime = datetime.datetime.now()
-    hours = curr_datetime.hour
-    minutes = curr_datetime.minute
-    seconds = curr_datetime.second
-    df = pd.DataFrame({
-        'Login_Success': [is_login_succeeded],
-        'hour': [hours],
-        'minute': [minutes],
-        'second': [seconds]
-    })
 
     if is_login_succeeded:
         session["user"] = username
         session['login_time'] = curr_datetime
-        if ml_object.predict(df)[0] == 1:
+        if is_suspicious_login(curr_datetime, is_login_succeeded):
             return redirect("/suspicious_login_detected")
         else:
             return redirect("/")
